@@ -1,0 +1,17 @@
+{
+  "id": "local-heatcap",
+  "name": "Archive Chaos Cap 100",
+  "version": "0.1.0",
+  "author": "Linqine",
+  "description": "Caps recorded per-character max chaos value (Heat) at 100 in the archive, preventing high-ceiling modifiers (>100) from inflating character profile records.",
+  "gameBuilds": ["26424974"],
+  "dependencies": [],
+  "content": {
+    "js": [
+      {
+        "file": "data/js/server/model/Player",
+        "append": "/* local-heatcap: keep recorded character max chaos value capped at 100 */\n(function () {\n  var M = exports, CAP = 100;\n  if (!M || M.__heatCap100) return;\n  M.__heatCap100 = true;\n  var C = M.ModelPlayer;\n  if (!C || !C.prototype || typeof C.prototype.SetActorMaxHeat !== \"function\") { console.warn(\"local-heatcap: SetActorMaxHeat not found\"); return; }\n  var original = C.prototype.SetActorMaxHeat;\n  C.prototype.SetActorMaxHeat = function (map, multi) {\n    try {\n      if (map) { for (var k in map) { if (typeof map[k] === \"number\" && map[k] > CAP) map[k] = CAP; } }\n    } catch (e) { console.warn(\"local-heatcap: \" + e); }\n    return original.apply(this, arguments);\n  };\n})();\n"
+      }
+    ]
+  }
+}

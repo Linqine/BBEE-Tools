@@ -1,0 +1,26 @@
+{
+  "id": "local-legacy",
+  "name": "Free Legacy Selection (Two Identical / Self Hero)",
+  "version": "0.1.0",
+  "author": "Linqine",
+  "description": "Removes the two Legacy Evotype selection rules in Mind Training preparation: two Evotypes of the same hero may be picked, and the active hero may hand down its own Evotype.",
+  "gameBuilds": ["26424974"],
+  "dependencies": [],
+  "content": {
+    "js": [
+      {
+        "file": "data/js/gameplay/battlebreedprepare/SceneUIFesSelect",
+        "replace": [
+          [
+            "get repeated(){var t,e;return!this.empty&&!this.confirm&&(t=(e=DataBinding_1.DB.TeamData.Value.factors).get(0),e=e.get(1),t?.server.id==this.factor.server.id||e?.server.id==this.factor.server.id)}",
+            "get repeated(){return!1/* local-legacy: two bodies of the same hero may be picked */}"
+          ],
+          [
+            "get sameAsSeed(){return!this.empty&&(this.factor.server.id==RefFactor.seedHeroId||this.factor.server.id==RefFactor.secondSeedHeroId)}",
+            "get sameAsSeed(){return!1/* local-legacy: the hero being played may hand down its own body */}"
+          ]
+        ]
+      }
+    ]
+  }
+}
